@@ -1,0 +1,22 @@
+services:
+  uniqtrip-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uniqtrip_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://evolution:evolution123@evolution_postgres:5432/uniqtrip
+      - EVOLUTION_API_URL=http://evolution_api:8080
+      - AUTHENTICATION_API_KEY=minha_senha_segura
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - n8n-gemin_default
+
+networks:
+  n8n-gemin_default:
+    external: true
